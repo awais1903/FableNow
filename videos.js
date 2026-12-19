@@ -47,6 +47,11 @@ function stopPreview(card){
 }
 function stopAllPreviews(){document.querySelectorAll('.video-card.previewing').forEach(stopPreview);previewing=null;}
 var finePointer=window.matchMedia&&window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+function fmtViews(n){if(n==null||isNaN(n))return '';n=Number(n);
+  if(n>=1000000)return (n/1000000).toFixed(1).replace(/\.0$/,'')+'M views';
+  if(n>=1000)return (n/1000).toFixed(1).replace(/\.0$/,'')+'K views';
+  return n+' views';}
+function isNew(v){if(!v.date)return false;var d=new Date(v.date+'T00:00:00');return (Date.now()-d.getTime())<7*864e5;}
 function makeCard(v){
   var card=document.createElement('article');card.className='video-card';
   card.dataset.title=(v.title||'').toLowerCase();
@@ -56,12 +61,13 @@ function makeCard(v){
       '<span class="preview-slot" aria-hidden="true"></span>'+
       '<span class="fb-badge" aria-hidden="true">'+FB+'</span>'+
       (v.duration?'<span class="duration-badge">'+esc(v.duration)+'</span>':'')+
+      (isNew(v)?'<span class="new-badge">NEW</span>':'')+
       '<span class="play-btn" aria-hidden="true"></span>'+
       '<span class="preview-label" aria-hidden="true">Preview chal raha hai</span>'+
     '</button>'+
     '<div class="card-meta"><img class="card-avatar" src="/assets/storyteller.jpg" alt="" width="36" height="36" loading="lazy">'+
     '<div><h2>'+esc(v.title||'FableNow video')+'</h2>'+
-    '<p class="card-sub">FableNow'+(v.date?' · '+esc(v.date):'')+'</p></div></div>';
+    '<p class="card-sub">FableNow'+(fmtViews(v.views)?' · '+fmtViews(v.views):'')+(v.date?' · '+esc(v.date):'')+'</p></div></div>';
   var thumb=card.querySelector('.video-thumb'),timer=null;
   thumb.addEventListener('click',function(){open(v);});
   if(finePointer){
@@ -85,7 +91,28 @@ fetch('/videos.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;retur
   var videos=(Array.isArray(data)?data:(data.videos||[])).filter(function(v){return v&&v.url&&isFb(v.url);});
   videos.sort(function(a,b){return String(b.date||'').localeCompare(String(a.date||''));});
   if(!videos.length){if(grid)grid.innerHTML='<p class="empty">Pehli video jald aa rahi hai.</p>';return;}
-  if(grid){grid.innerHTML='';videos.forEach(function(v){grid.appendChild(makeCard(v));});}
+  var group='all';
+  function renderGrid(){
+    if(!grid)return;
+    var list=videos.slice(),note=document.getElementById('group-note');
+    if(note)note.hidden=true;
+    if(group==='new'){list=list.filter(isNew);
+      if(!list.length&&videos.length){list=[videos[0]];if(note){note.textContent='Pichle 7 din mein nayi video nahi — sab se latest dikha rahe hain.';note.hidden=false;}}}
+    if(group==='trending'){
+      var hasViews=list.some(function(v){return v.views!=null;});
+      list.sort(function(a,b){return (b.views||0)-(a.views||0)||String(b.date||'').localeCompare(String(a.date||''));});
+      if(!hasViews&&note){note.textContent='Views ka data abhi nahi — latest videos pehle dikha rahe hain.';note.hidden=false;}}
+    grid.innerHTML='';
+    list.forEach(function(v){grid.appendChild(makeCard(v));});
+    if(search&&search.value.trim())search.dispatchEvent(new Event('input'));
+  }
+  renderGrid();
+  document.querySelectorAll('[data-group]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      group=btn.getAttribute('data-group');
+      document.querySelectorAll('[data-group]').forEach(function(b){b.classList.toggle('active',b===btn);});
+      renderGrid();
+    });});
   if(featured){featured.innerHTML='';featured.appendChild(makeCard(videos[0]));}
   var q=new URLSearchParams(location.search).get('q');
   if(q&&search){setSearch(true);search.value=q;search.dispatchEvent(new Event('input'));}

@@ -24,7 +24,7 @@ header{position:sticky;top:0;z-index:20;background:#070b16;border-bottom:1px sol
 main{padding:26px 0 60px;min-height:70vh}
 /* chips (YouTube look) */
 .chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
-.chip{font-size:14px;font-weight:600;color:#c9d2e8;background:#141e36;border:1px solid #22304f;padding:7px 14px;border-radius:9px}
+.chip{font-family:inherit;cursor:pointer;font-size:14px;font-weight:600;color:#c9d2e8;background:#141e36;border:1px solid #22304f;padding:7px 14px;border-radius:9px}
 .chip.active{background:#f3e9d2;color:#171006;border-color:#f3e9d2}
 /* video grid + cards */
 .video-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:34px 22px}
@@ -95,3 +95,6 @@ footer{border-top:1px solid #1c2742;background:#05080f}
   .schedule-strip{grid-template-columns:1fr}
   .footer>span:last-child{margin-left:0}
 }
+
+.chip-static{cursor:default}.group-note{color:#8b96b5;font-size:14px;margin:-8px 0 18px}
+.new-badge{position:absolute;right:9px;top:9px;background:#e8a33d;color:#171006;font-size:12px;font-weight:800;padding:3px 9px;border-radius:6px}

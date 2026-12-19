@@ -73,7 +73,13 @@
   </section>
   <section id="view-videos" aria-label="FableNow Hindi horror videos">
     <h1 class="sr-only">FableNow Hindi Horror Story Videos — Animated Bhoot Ki Kahani</h1>
-    <div class="chips" aria-hidden="true"><span class="chip active">Sab Videos</span><span class="chip">Hindi Horror</span><span class="chip">Roz Raat 7:30</span></div>
+    <div class="chips" role="group" aria-label="Video groups">
+      <button class="chip active" type="button" data-group="all">Sab Videos</button>
+      <button class="chip" type="button" data-group="new">🆕 New</button>
+      <button class="chip" type="button" data-group="trending">🔥 Trending</button>
+      <span class="chip chip-static">Roz Raat 7:30</span>
+    </div>
+    <p id="group-note" class="group-note" hidden></p>
     <div id="video-grid" class="video-grid"><p class="empty">Videos load ho rahi hain…</p></div>
   </section>
   <noscript><p class="empty">Videos dekhne ke liye JavaScript on karo, ya <a href="https://www.facebook.com/fablenowstories/">Facebook page</a> par dekho.</p></noscript>
