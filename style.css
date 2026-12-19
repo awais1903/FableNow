@@ -102,3 +102,22 @@ section{padding:48px 0}
  .brand{font-size:22px}
 }
 @media(min-width:901px){.videos-section .search-row{display:none}}
+/* Simple YouTube-like interface */
+.wrap{max-width:1280px}
+.main-nav a{padding:8px 14px;border-radius:20px}
+.main-nav a:hover{background:var(--panel2);text-decoration:none}
+.main-nav a.active{background:var(--cream);color:#1a1206;font-weight:700}
+.videos-section{padding-top:22px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;font-family:Arial,sans-serif;font-size:14px}
+.chip{background:var(--panel2);border:1px solid var(--line);color:var(--cream);padding:7px 14px;border-radius:8px}
+.chip.on{background:var(--cream);color:#1a1206;font-weight:700}
+.video-grid{grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:28px 20px}
+.video-card{background:transparent;border:0;border-radius:0;overflow:visible}
+.video-card:hover{border-color:transparent}
+.video-thumb{border-radius:12px;overflow:hidden}
+.video-meta{display:flex;gap:12px;padding:14px 2px 0}
+.chan-ava{width:40px;height:40px;border-radius:50%;object-fit:cover;flex-shrink:0;border:1px solid var(--line)}
+.video-meta h3{font-size:19px;line-height:1.35}
+html{scroll-behavior:smooth}
+section[id]{scroll-margin-top:84px}
+@media(max-width:640px){.video-grid{grid-template-columns:1fr}.brand small{display:none}}

@@ -73,8 +73,8 @@
         card.innerHTML =
           '<button class="video-thumb" type="button" aria-label="Play: ' + esc(v.title || 'FableNow video') + '">' +
           thumb + '<span class="play-btn" aria-hidden="true"></span></button>' +
-          '<div class="video-meta"><h3>' + esc(v.title || 'FableNow video') + '</h3>' +
-          (v.date ? '<p class="video-date">' + esc(v.date) + '</p>' : '') + '</div>';
+          '<div class="video-meta"><img class="chan-ava" src="/assets/storyteller.jpg" alt="FableNow"><div><h3>' + esc(v.title || 'FableNow video') + '</h3>' +
+          (v.date ? '<p class="video-date">FableNow · ' + esc(v.date) + '</p>' : '<p class="video-date">FableNow</p>') + '</div></div>';
         card.dataset.title = (v.title || '').toLowerCase();
         card.querySelector('.video-thumb').addEventListener('click', function () { openPlayer(v); });
         grid.appendChild(card);
