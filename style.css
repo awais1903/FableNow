@@ -72,3 +72,33 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 #video-search{width:100%;max-width:640px;background:var(--panel);border:1px solid var(--line);border-radius:24px;color:var(--cream);font-family:Arial,sans-serif;font-size:16px;padding:14px 22px;outline:none}
 #video-search:focus{border-color:var(--amber)}
 #video-search::placeholder{color:var(--muted)}
+/* Header / footer polish */
+header{box-shadow:0 1px 0 rgba(0,0,0,.4)}
+.nav{flex-wrap:nowrap}
+.brand{flex-shrink:0}
+.header-search{flex:1;max-width:520px}
+.header-search input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:24px;color:var(--cream);font-family:Arial,sans-serif;font-size:15px;padding:11px 20px;outline:none}
+.header-search input:focus{border-color:var(--amber)}
+.header-search input::placeholder{color:var(--muted)}
+.menu-btn{display:none;background:transparent;border:1px solid var(--line);color:var(--cream);border-radius:6px;font-size:20px;padding:6px 12px;cursor:pointer}
+.main-nav{flex-shrink:0}
+footer{padding:48px 0 0}
+.footer-grid{display:grid;grid-template-columns:1.4fr .7fr .9fr;gap:36px;padding-bottom:36px}
+.footer-brand p{color:var(--muted);margin-top:16px;max-width:380px}
+.footer-nav,.footer-links{display:flex;flex-direction:column;gap:12px;font-family:Arial,sans-serif;font-size:15px}
+.footer-nav a,.footer-links a{color:var(--cream)}
+.footer-nav a:hover,.footer-links a:hover{color:var(--amber)}
+.footer-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px;padding-bottom:24px;font-family:Arial,sans-serif;font-size:13px;letter-spacing:.5px}
+.video-card{transition:border-color .15s ease}
+.video-card:hover{border-color:var(--amber2)}
+section{padding:48px 0}
+@media(max-width:900px){
+ .header-search{display:none}
+ .menu-btn{display:block;margin-left:auto}
+ .main-nav{display:none;position:absolute;top:100%;left:0;right:0;background:#05080f;border-bottom:1px solid var(--line);flex-direction:column;padding:18px 20px;gap:16px}
+ .main-nav.open{display:flex}
+ header{position:sticky}
+ .footer-grid{grid-template-columns:1fr;gap:26px}
+ .brand{font-size:22px}
+}
+@media(min-width:901px){.videos-section .search-row{display:none}}
