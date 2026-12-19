@@ -37,8 +37,9 @@
       <a href="#home" data-view-link="home">Home</a>
       <a href="#videos" data-view-link="videos" class="active">Videos</a>
     </nav>
-    <form class="search" role="search" action="/" method="get">
-      <input id="video-search" type="search" name="q" placeholder="Hindi horror story search karo…" aria-label="Hindi horror video search" autocomplete="off">
+    <form class="search" id="search-form" role="search" action="/" method="get">
+      <button class="search-icon" id="search-toggle" type="button" aria-label="Search kholo" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.8l-.3-.3a6.5 6.5 0 1 0-.7.7l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg></button>
+      <input id="video-search" type="search" name="q" placeholder="Hindi horror story search karo…" aria-label="Hindi horror video search" autocomplete="off" hidden>
     </form>
     <a class="fb-link" href="https://www.facebook.com/fablenowstories/" target="_blank" rel="noopener" aria-label="FableNow Facebook page"><svg class="fb-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg><span>Facebook</span></a>
   </div>

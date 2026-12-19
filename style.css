@@ -12,8 +12,12 @@ header{position:sticky;top:0;z-index:20;background:#070b16;border-bottom:1px sol
 .main-nav a{color:#c9d2e8;font-weight:650;font-size:15px;padding:8px 15px;border-radius:999px}
 .main-nav a:hover{background:#141e36;text-decoration:none;color:#f3e9d2}
 .main-nav a.active{background:#e8a33d;color:#171006}
-.search{flex:1;max-width:520px;margin:0 auto}
-.search input{width:100%;padding:11px 18px;border-radius:999px;border:1px solid #2a3757;background:#0d1426;color:#f3e9d2;font-size:15px;outline:none}
+.search{flex:1;max-width:520px;margin:0 auto;display:flex;justify-content:center;align-items:center;gap:8px}
+.search-icon{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid #2a3757;background:#0d1426;color:#f3e9d2;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.search-icon svg{width:22px;height:22px;fill:currentColor}
+.search-icon:hover{border-color:#e8a33d;color:#e8a33d}
+.search input{flex:1;width:100%;padding:11px 18px;border-radius:999px;border:1px solid #2a3757;background:#0d1426;color:#f3e9d2;font-size:15px;outline:none}
+.search input[hidden]{display:none}
 .search input:focus{border-color:#e8a33d}.search input::placeholder{color:#8b96b5}
 .fb-link{flex:none;display:inline-flex;align-items:center;gap:8px;font-weight:700;border:1px solid #2a3757;padding:9px 16px;border-radius:999px;color:#fff;background:#1877f2}
 .fb-link:hover{text-decoration:none;background:#1668d8}
@@ -83,7 +87,7 @@ footer{border-top:1px solid #1c2742;background:#05080f}
 @media(max-width:760px){
   .wrap{padding:0 14px}.nav{gap:10px;flex-wrap:wrap}
   .brand{font-size:20px}.brand img{width:38px;height:38px}
-  .main-nav{order:4}.search{order:3;flex-basis:100%;max-width:none}
+  .main-nav{order:4}.search{order:3;flex:0 0 auto;margin-left:auto}.search.open{flex-basis:100%;max-width:none;order:5}
   .fb-link{margin-left:auto;padding:8px 13px}.fb-link span{display:none}
   .video-grid{grid-template-columns:1fr;gap:28px}main{padding-top:18px}
   .hero{flex-direction:column;text-align:center;padding:28px 20px;gap:20px}

@@ -88,9 +88,15 @@ fetch('/videos.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;retur
   if(grid){grid.innerHTML='';videos.forEach(function(v){grid.appendChild(makeCard(v));});}
   if(featured){featured.innerHTML='';featured.appendChild(makeCard(videos[0]));}
   var q=new URLSearchParams(location.search).get('q');
-  if(q&&search){search.value=q;search.dispatchEvent(new Event('input'));}
+  if(q&&search){setSearch(true);search.value=q;search.dispatchEvent(new Event('input'));}
 }).catch(function(){if(grid)grid.innerHTML='<p class="empty">Videos load nahi huin. <a href="https://www.facebook.com/fablenowstories/">Facebook page</a> par dekho.</p>';});
-if(search){search.addEventListener('input',function(){
+var sToggle=document.getElementById('search-toggle'),sForm=document.getElementById('search-form');
+function setSearch(open){if(!search)return;search.hidden=!open;if(sForm)sForm.classList.toggle('open',open);
+  if(sToggle){sToggle.setAttribute('aria-expanded',open?'true':'false');sToggle.setAttribute('aria-label',open?'Search band karo':'Search kholo');}
+  if(open)search.focus();}
+if(sToggle){sToggle.addEventListener('click',function(){setSearch(search.hidden);});}
+if(search){search.addEventListener('keydown',function(e){if(e.key==='Escape'){search.value='';search.dispatchEvent(new Event('input'));setSearch(false);}});
+search.addEventListener('input',function(){
   if(location.hash!=='#videos'&&search.value.trim()){history.replaceState(null,'','#videos');showView('videos');}
   var q=search.value.trim().toLowerCase(),shown=0;
   if(!grid)return;
