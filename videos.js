@@ -75,9 +75,33 @@
           thumb + '<span class="play-btn" aria-hidden="true"></span></button>' +
           '<div class="video-meta"><h3>' + esc(v.title || 'FableNow video') + '</h3>' +
           (v.date ? '<p class="video-date">' + esc(v.date) + '</p>' : '') + '</div>';
+        card.dataset.title = (v.title || '').toLowerCase();
         card.querySelector('.video-thumb').addEventListener('click', function () { openPlayer(v); });
         grid.appendChild(card);
       });
     })
     .catch(function () { emptyState('Pehli video jald aa rahi hai — roz raat 7:30.'); });
+
+  var search = document.getElementById('video-search');
+  if (search) {
+    search.addEventListener('input', function () {
+      var q = search.value.trim().toLowerCase();
+      var shown = 0;
+      grid.querySelectorAll('.video-card').forEach(function (card) {
+        var hit = !q || (card.dataset.title || '').indexOf(q) !== -1;
+        card.style.display = hit ? '' : 'none';
+        if (hit) shown++;
+      });
+      var none = grid.querySelector('.video-none');
+      if (!shown && grid.querySelector('.video-card')) {
+        if (!none) {
+          none = document.createElement('div');
+          none.className = 'video-empty video-none';
+          none.innerHTML = '<p>Is naam ki video nahi mili.</p>';
+          grid.appendChild(none);
+        }
+        none.style.display = '';
+      } else if (none) { none.style.display = 'none'; }
+    });
+  }
 })();
