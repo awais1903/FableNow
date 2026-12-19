@@ -59,11 +59,9 @@ function makeCard(v){
     '<button class="video-thumb" type="button" aria-label="Play: '+esc(v.title||'FableNow video')+'">'+
       '<img src="'+esc(v.thumbnail||'/assets/storyteller.jpg')+'" alt="'+esc(v.title||'FableNow Hindi horror video')+' — thumbnail" loading="lazy" width="640" height="360">'+
       '<span class="preview-slot" aria-hidden="true"></span>'+
-      '<span class="fb-badge" aria-hidden="true">'+FB+'</span>'+
       (v.duration?'<span class="duration-badge">'+esc(v.duration)+'</span>':'')+
       (isNew(v)?'<span class="new-badge">NEW</span>':'')+
       '<span class="play-btn" aria-hidden="true"></span>'+
-      '<span class="preview-label" aria-hidden="true">Preview chal raha hai</span>'+
     '</button>'+
     '<div class="card-meta"><img class="card-avatar" src="/assets/storyteller.jpg" alt="" width="36" height="36" loading="lazy">'+
     '<div><h2>'+esc(v.title||'FableNow video')+'</h2>'+

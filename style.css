@@ -39,11 +39,7 @@ main{padding:26px 0 60px;min-height:70vh}
 .play-btn::after{content:"";position:absolute;top:50%;left:54%;transform:translate(-50%,-50%);border-left:17px solid #f3e9d2;border-top:11px solid transparent;border-bottom:11px solid transparent}
 .video-thumb:hover .play-btn{background:#e8a33d}.video-thumb:hover .play-btn::after{border-left-color:#070b16}
 .duration-badge{position:absolute;right:9px;bottom:9px;background:rgba(0,0,0,.82);color:#fff;font-size:13px;font-weight:700;padding:2px 7px;border-radius:6px;letter-spacing:.3px}
-.fb-badge{position:absolute;left:9px;top:9px;width:30px;height:30px;border-radius:50%;background:#1877f2;color:#fff;display:flex;align-items:center;justify-content:center}
-.fb-badge .fb-icon{width:19px;height:19px}
-.preview-label{position:absolute;left:9px;bottom:9px;background:rgba(0,0,0,.82);color:#f3e9d2;font-size:12px;font-weight:600;padding:3px 9px;border-radius:6px;opacity:0;transition:opacity .2s}
-.video-card.previewing .preview-label{opacity:1}
-.card-meta{display:flex;gap:11px;margin-top:12px}
+.video-card.previewing .card-meta{display:flex;gap:11px;margin-top:12px}
 .card-avatar{border-radius:50%;object-fit:cover;flex:none}
 .video-card h2{font-size:16px;line-height:1.4;margin:0;font-weight:650;color:#f3e9d2}
 .card-sub{margin:3px 0 0;font-size:13.5px;color:#8b96b5}
