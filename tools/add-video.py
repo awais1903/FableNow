@@ -25,6 +25,29 @@ def resolve(url):
     m = re.search(r'"url":"(https://facebook\.com/reel/[^"]+)"', out)
     if m: url = "https://www.facebook.com" + m.group(1).split("facebook.com",1)[1]
     return url, title
+def fetch_duration(url, cli_out=""):
+    # facebook-cli / page metadata se duration dhoondho; na mile to khaali
+    for pat in [r'"duration"\s*:\s*"?(\d{1,2}:\d{2}(?::\d{2})?)"?',
+                r'"video_duration"\s*:\s*(\d+)',
+                r'"duration"\s*:\s*(\d+)',
+                r'property="og:video:duration" content="(\d+)"',
+                r'"length"\s*:\s*(\d+)']:
+        m=re.search(pat, cli_out)
+        if m:
+            v=m.group(1)
+            if ":" in v: return v
+            sec=int(v); return f"{sec//60}:{sec%60:02d}" if sec<3600 else f"{sec//3600}:{(sec%3600)//60:02d}:{sec%60:02d}"
+    try:
+        req=urllib.request.Request(url, headers={"User-Agent":"facebookexternalhit/1.1"})
+        page=urllib.request.urlopen(req, timeout=30).read().decode("utf-8","ignore")
+        return fetch_duration(url, page) if page!=cli_out else ""
+    except Exception:
+        return ""
+def iso_duration(d):
+    parts=[int(x) for x in d.split(":")] if d else []
+    if len(parts)==2: return f"PT{parts[0]}M{parts[1]}S"
+    if len(parts)==3: return f"PT{parts[0]}H{parts[1]}M{parts[2]}S"
+    return ""
 def fetch_thumbnail(url):
     req = urllib.request.Request(url, headers={"User-Agent":"facebookexternalhit/1.1"})
     page = urllib.request.urlopen(req, timeout=30).read().decode("utf-8","ignore")
@@ -48,7 +71,11 @@ def main():
     url, title = resolve(args[0])
     title = title_override or title or "FableNow Video"
     thumb = fetch_thumbnail(url)
+    duration = ""
+    if "--duration" in sys.argv: duration = sys.argv[sys.argv.index("--duration")+1]
+    if not duration: duration = fetch_duration(url)
     entry = {"date": datetime.date.today().isoformat(), "title": title, "url": url}
+    if duration: entry["duration"] = duration
     if thumb: entry["thumbnail"] = thumb
     print(json.dumps({k:(v[:60]+"..." if k=="thumbnail" else v) for k,v in entry.items()}, ensure_ascii=False, indent=2))
     print("thumbnail auto-fetched:", bool(thumb), "| dry-run:", dry)
@@ -74,7 +101,7 @@ def regenerate(videos):
     for v in videos:
         t=v.get("thumbnail","")
         thumb=t if t.startswith("http") else "https://fablenow.netlify.app/assets/storyteller.jpg"
-        graph.append({"@type":"VideoObject","name":v["title"],"description":v["title"]+" — FableNow Hindi horror kahani, animated.","thumbnailUrl":[thumb],"uploadDate":v.get("date",""),"contentUrl":v["url"],"embedUrl":"https://www.facebook.com/plugins/video.php?href="+urllib.parse.quote(v["url"],safe="")+"&show_text=false","inLanguage":"hi","publisher":{"@type":"Organization","name":"FableNow","logo":{"@type":"ImageObject","url":"https://fablenow.netlify.app/assets/storyteller.jpg"}}})
+        graph.append({"@type":"VideoObject","name":v["title"],"description":v["title"]+" — FableNow Hindi horror kahani, animated.","thumbnailUrl":[thumb],"uploadDate":v.get("date",""),**({"duration":iso_duration(v["duration"])} if v.get("duration") else {}),"contentUrl":v["url"],"embedUrl":"https://www.facebook.com/plugins/video.php?href="+urllib.parse.quote(v["url"],safe="")+"&show_text=false","inLanguage":"hi","publisher":{"@type":"Organization","name":"FableNow","logo":{"@type":"ImageObject","url":"https://fablenow.netlify.app/assets/storyteller.jpg"}}})
     schema=json.dumps({"@context":"https://schema.org","@graph":graph},ensure_ascii=False)
     ipath=os.path.join(ROOT,"index.html"); h=open(ipath).read()
     h=re.sub(r"(<!-- SCHEMA:START -->).*?(<!-- SCHEMA:END -->)",r"\1\n<script type=\"application/ld+json\">"+schema.replace("\\","\\\\")+"</script>\n\\2",h,flags=re.S)

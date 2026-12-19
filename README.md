@@ -6,6 +6,6 @@ Facebook: https://www.facebook.com/fablenowstories/
 
 ## Nayi video add karna
 `python3 tools/add-video.py "<facebook-link>"`
-Script title + thumbnail auto-fetch karta hai, nayi video sab se upar
+Script title + thumbnail + duration auto-fetch karta hai (duration na mile to `--duration 6:51` do), nayi video sab se upar
 (newest first) lagti hai, aur index.html ka VideoObject schema +
 sitemap lastmod khud update ho jata hai. Phir GitHub push — Netlify live.
