@@ -1,16 +1,11 @@
 # FableNow
 
-Hindi horror kahaaniyan, animated. Kuch kahaniyan sirf raat ko sunai jaati hain.
-
+Hindi horror kahaaniyan, animated — sirf video gallery.
 Live: https://fablenow.netlify.app
+Facebook: https://www.facebook.com/fablenowstories/
 
-Roz raat 7:30 — Monday se Friday roz ek part, Shanivaar ko poori film.
-
-## Nayi video add karna (thumbnail auto-fetch)
-Awais bas Facebook video/share link bhej de. Phir:
+## Nayi video add karna
 `python3 tools/add-video.py "<facebook-link>"`
-Ye script share link resolve karta hai, title Facebook caption se leta hai,
-thumbnail og:image se auto-fetch kar ke compress kar ke videos.json mein
-store kar deta hai (signed CDN link expire hota hai, is liye data URI).
-Phir videos.json GitHub par push kar do, Netlify live kar dega.
-Custom thumbnail ho to entry mein `thumbnail` field us image se badal do.
+Script title + thumbnail auto-fetch karta hai, nayi video sab se upar
+(newest first) lagti hai, aur index.html ka VideoObject schema +
+sitemap lastmod khud update ho jata hai. Phir GitHub push — Netlify live.

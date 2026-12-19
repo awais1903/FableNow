@@ -58,8 +58,26 @@ def main():
     if any(v.get("url")==url for v in videos):
         print("Already in videos.json, not adding duplicate."); return 0
     videos.insert(0, entry)
+    videos.sort(key=lambda v: v.get('date',''), reverse=True)
     json.dump(videos, open(path,"w"), ensure_ascii=False, indent=2)
+    regenerate(videos)
     print("Added to videos.json. Push to GitHub to go live.")
     return 0
 if __name__ == "__main__":
     sys.exit(main())
+
+# --- schema/sitemap regeneration (newest first) ---
+def regenerate(videos):
+    import urllib.parse
+    graph=[{"@type":"WebSite","name":"FableNow","url":"https://fablenow.netlify.app/","description":"Hindi horror kahaaniyan, animated. Kuch kahaniyan sirf raat ko sunai jaati hain.","inLanguage":"hi","sameAs":["https://www.facebook.com/fablenowstories/"]},
+    {"@type":"Organization","name":"FableNow","url":"https://fablenow.netlify.app/","logo":"https://fablenow.netlify.app/assets/storyteller.jpg","sameAs":["https://www.facebook.com/fablenowstories/"]}]
+    for v in videos:
+        t=v.get("thumbnail","")
+        thumb=t if t.startswith("http") else "https://fablenow.netlify.app/assets/storyteller.jpg"
+        graph.append({"@type":"VideoObject","name":v["title"],"description":v["title"]+" — FableNow Hindi horror kahani, animated.","thumbnailUrl":[thumb],"uploadDate":v.get("date",""),"contentUrl":v["url"],"embedUrl":"https://www.facebook.com/plugins/video.php?href="+urllib.parse.quote(v["url"],safe="")+"&show_text=false","inLanguage":"hi","publisher":{"@type":"Organization","name":"FableNow","logo":{"@type":"ImageObject","url":"https://fablenow.netlify.app/assets/storyteller.jpg"}}})
+    schema=json.dumps({"@context":"https://schema.org","@graph":graph},ensure_ascii=False)
+    ipath=os.path.join(ROOT,"index.html"); h=open(ipath).read()
+    h=re.sub(r"(<!-- SCHEMA:START -->).*?(<!-- SCHEMA:END -->)",r"\1\n<script type=\"application/ld+json\">"+schema.replace("\\","\\\\")+"</script>\n\\2",h,flags=re.S)
+    open(ipath,"w").write(h)
+    last=videos[0].get("date","") if videos else ""
+    open(os.path.join(ROOT,"sitemap.xml"),"w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>https://fablenow.netlify.app/</loc><lastmod>'+last+'</lastmod></url>\n</urlset>\n')
