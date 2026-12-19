@@ -1,0 +1,26 @@
+[
+  {
+    "id": "full-film",
+    "name": "Full Film",
+    "slug": "full-film",
+    "description": "Shanivaar ki poori animated Hindi horror film."
+  },
+  {
+    "id": "hindi-horror",
+    "name": "Hindi Horror",
+    "slug": "hindi-horror",
+    "description": "Hindi horror kahaaniyan, animated."
+  },
+  {
+    "id": "bhoot-ki-kahani",
+    "name": "Bhoot Ki Kahani",
+    "slug": "bhoot-ki-kahani",
+    "description": "Bhoot ki darawani kahaaniyan."
+  },
+  {
+    "id": "animated-stories",
+    "name": "Animated Stories",
+    "slug": "animated-stories",
+    "description": "Animated horror stories in Hindi."
+  }
+]

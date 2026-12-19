@@ -68,13 +68,27 @@ def main():
     title_override = ""
     if "--title" in sys.argv: title_override = sys.argv[sys.argv.index("--title")+1]
     if not args: print(__doc__); return 1
-    url, title = resolve(args[0])
+    raw=args[0]
+    import urllib.parse as _u
+    _h=_u.urlparse(raw).hostname or ""
+    if not (_h=="fb.watch" or _h=="facebook.com" or _h.endswith(".facebook.com")):
+        print("ERROR: sirf public Facebook video link accept hota hai:",raw); return 2
+    url, title = resolve(raw)
     title = title_override or title or "FableNow Video"
     thumb = fetch_thumbnail(url)
     duration = ""
     if "--duration" in sys.argv: duration = sys.argv[sys.argv.index("--duration")+1]
     if not duration: duration = fetch_duration(url)
-    entry = {"date": datetime.date.today().isoformat(), "title": title, "url": url}
+    slug=re.sub(r"[^a-z0-9]+","-",title.lower()).strip("-")[:70] or "fable-now-video"
+    cat="Full Film"
+    if "--category" in sys.argv: cat=sys.argv[sys.argv.index("--category")+1]
+    desc=title+" — FableNow animated Hindi horror kahani. Kuch kahaniyan sirf raat ko sunai jaati hain."
+    if "--description" in sys.argv: desc=sys.argv[sys.argv.index("--description")+1]
+    m=re.search(r"/(?:reel|videos)/(\d+)",url)
+    entry = {"id":slug,"slug":slug,"title":title,"description":desc,"url":url,
+             "facebook_video_id":m.group(1) if m else "","category":cat,
+             "tags":["Hindi horror story","bhoot ki kahani","animated horror"],
+             "date": datetime.date.today().isoformat(),"featured":False,"status":"published"}
     if duration: entry["duration"] = duration
     if thumb: entry["thumbnail"] = thumb
     print(json.dumps({k:(v[:60]+"..." if k=="thumbnail" else v) for k,v in entry.items()}, ensure_ascii=False, indent=2))
@@ -82,12 +96,13 @@ def main():
     if dry: return 0
     path = os.path.join(ROOT, "videos.json")
     videos = json.load(open(path)) if os.path.exists(path) else []
-    if any(v.get("url")==url for v in videos):
+    if any(v.get("url")==url or (entry["facebook_video_id"] and v.get("facebook_video_id")==entry["facebook_video_id"]) for v in videos):
         print("Already in videos.json, not adding duplicate."); return 0
     videos.insert(0, entry)
     videos.sort(key=lambda v: v.get('date',''), reverse=True)
     json.dump(videos, open(path,"w"), ensure_ascii=False, indent=2)
     regenerate(videos)
+    run(["python3",os.path.join(ROOT,"tools","build-site.py")])
     print("Added to videos.json. Push to GitHub to go live.")
     return 0
 if __name__ == "__main__":

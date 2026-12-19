@@ -1,6 +1,11 @@
 [build]
   publish = "."
 
+[[redirects]]
+  from = "/watch/:slug"
+  to = "/watch/:slug.html"
+  status = 200
+
 [[headers]]
   for = "/*"
   [headers.values]
