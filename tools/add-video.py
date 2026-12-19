@@ -1,0 +1,65 @@
+#!/usr/bin/env python3
+"""Add a FableNow Facebook video to videos.json with auto-fetched thumbnail.
+Usage: python3 tools/add-video.py <facebook-video-or-share-link> [--dry-run] [--title "..."]
+Resolves share links + title via facebook-cli when available, fetches og:image
+thumbnail, compresses it and stores it in videos.json (data URI, so it never
+expires like signed Facebook CDN links)."""
+import sys, json, re, subprocess, urllib.request, html, base64, io, datetime, os
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+def run(cmd):
+    try:
+        return subprocess.run(cmd, capture_output=True, text=True, timeout=60).stdout
+    except Exception:
+        return ""
+def resolve(url):
+    if "/share/" in url:
+        out = run(["/opt/hatch/bin/facebook-cli","link-sharing","decode-url","--url",url])
+        m = re.search(r'"original_url":"([^"]+)"', out)
+        if m: url = m.group(1).replace("\\/","/")
+    title = ""
+    out = run(["/opt/hatch/bin/facebook-cli","post","read","--url",url])
+    m = re.search(r'"post_caption":"((?:[^"\\]|\\.)*)"', out)
+    if m:
+        try: title = json.loads('"'+m.group(1)+'"')
+        except Exception: title = m.group(1)
+    m = re.search(r'"url":"(https://facebook\.com/reel/[^"]+)"', out)
+    if m: url = "https://www.facebook.com" + m.group(1).split("facebook.com",1)[1]
+    return url, title
+def fetch_thumbnail(url):
+    req = urllib.request.Request(url, headers={"User-Agent":"facebookexternalhit/1.1"})
+    page = urllib.request.urlopen(req, timeout=30).read().decode("utf-8","ignore")
+    m = re.search(r'property="og:image" content="([^"]+)"', page)
+    if not m: return ""
+    img_url = html.unescape(m.group(1))
+    data = urllib.request.urlopen(urllib.request.Request(img_url, headers={"User-Agent":"Mozilla/5.0"}), timeout=30).read()
+    try:
+        from PIL import Image
+        im = Image.open(io.BytesIO(data)).convert("RGB"); im.thumbnail((800,450))
+        buf = io.BytesIO(); im.save(buf,"JPEG",quality=72,optimize=True); data = buf.getvalue()
+    except Exception:
+        pass
+    return "data:image/jpeg;base64," + base64.b64encode(data).decode()
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    dry = "--dry-run" in sys.argv
+    title_override = ""
+    if "--title" in sys.argv: title_override = sys.argv[sys.argv.index("--title")+1]
+    if not args: print(__doc__); return 1
+    url, title = resolve(args[0])
+    title = title_override or title or "FableNow Video"
+    thumb = fetch_thumbnail(url)
+    entry = {"date": datetime.date.today().isoformat(), "title": title, "url": url}
+    if thumb: entry["thumbnail"] = thumb
+    print(json.dumps({k:(v[:60]+"..." if k=="thumbnail" else v) for k,v in entry.items()}, ensure_ascii=False, indent=2))
+    print("thumbnail auto-fetched:", bool(thumb), "| dry-run:", dry)
+    if dry: return 0
+    path = os.path.join(ROOT, "videos.json")
+    videos = json.load(open(path)) if os.path.exists(path) else []
+    if any(v.get("url")==url for v in videos):
+        print("Already in videos.json, not adding duplicate."); return 0
+    videos.insert(0, entry)
+    json.dump(videos, open(path,"w"), ensure_ascii=False, indent=2)
+    print("Added to videos.json. Push to GitHub to go live.")
+    return 0
+if __name__ == "__main__":
+    sys.exit(main())
