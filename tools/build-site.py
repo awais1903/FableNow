@@ -63,11 +63,10 @@ for v in videos:
 <p class="card-sub">FableNow · {esc(v.get('category',''))} · {esc(v.get('date',''))}{(' · '+str(v['views'])+' Facebook views') if v.get('views') is not None else ''} · <span id="site-views"></span></p>
 <p class="watch-desc">{esc(v.get('description',''))}</p>
 <div class="watch-actions">
-<button class="btn-ghost" id="like-btn" type="button" aria-pressed="false">♥ Like <span id="like-count"></span></button>
 <button class="btn-ghost" id="share-btn" type="button">Share</button>
 <button class="btn-ghost" id="copy-btn" type="button">Copy Link</button>
 <a class="btn-ghost" href="{esc(v['url'])}" target="_blank" rel="noopener">Facebook par dekho</a></div>
-<p class="group-note">Like aur site views is device par save hote hain (FableNow website engagement). Facebook views upar asal Facebook count hai.</p>
+<p class="group-note">Site views is device par save hote hain (FableNow website engagement). Facebook views upar asal Facebook count hai.</p>
 <h2 class="section-title">Related Videos</h2><div id="related-grid" class="video-grid"></div>
 </main>{FOOTER}
 <script>window.FABLENOW_VIDEO={json.dumps({"slug":slug,"title":v["title"]},ensure_ascii=False)};</script>

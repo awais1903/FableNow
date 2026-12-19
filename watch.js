@@ -10,10 +10,6 @@ function set(k,x){try{localStorage.setItem(k,JSON.stringify(x));}catch(e){}}
 var views=get('fn_views',{}),seen=get('fn_seen',{});
 if(!seen[slug]){seen[slug]=1;views[slug]=(views[slug]||0)+1;set('fn_seen',seen);set('fn_views',views);}
 var sv=document.getElementById('site-views');if(sv)sv.textContent=(views[slug]||0)+' site views (is device par)';
-var likes=get('fn_likes',{}),btn=document.getElementById('like-btn'),lc=document.getElementById('like-count');
-function paint(){if(lc)lc.textContent=likes[slug]?'1':'';if(btn)btn.setAttribute('aria-pressed',likes[slug]?'true':'false');}
-paint();
-if(btn)btn.addEventListener('click',function(){likes[slug]=!likes[slug];set('fn_likes',likes);paint();});
 var share=document.getElementById('share-btn'),copy=document.getElementById('copy-btn');
 if(share)share.addEventListener('click',function(){
  if(navigator.share)navigator.share({title:v.title||'FableNow',url:location.href}).catch(function(){});
