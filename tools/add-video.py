@@ -2,8 +2,8 @@
 """Add a FableNow Facebook video to videos.json with auto-fetched thumbnail.
 Usage: python3 tools/add-video.py <facebook-video-or-share-link> [--dry-run] [--title "..."]
 Resolves share links + title via facebook-cli when available, fetches og:image
-thumbnail, compresses it and stores it in videos.json (data URI, so it never
-expires like signed Facebook CDN links)."""
+thumbnail, compresses it and saves it as assets/thumbs/<slug>.jpg (a real file, so Google can crawl it
+and it never expires like signed Facebook CDN links)."""
 import sys, json, re, subprocess, urllib.request, html, base64, io, datetime, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def run(cmd):
@@ -48,7 +48,7 @@ def iso_duration(d):
     if len(parts)==2: return f"PT{parts[0]}M{parts[1]}S"
     if len(parts)==3: return f"PT{parts[0]}H{parts[1]}M{parts[2]}S"
     return ""
-def fetch_thumbnail(url):
+def fetch_thumbnail(url, slug):
     req = urllib.request.Request(url, headers={"User-Agent":"facebookexternalhit/1.1"})
     page = urllib.request.urlopen(req, timeout=30).read().decode("utf-8","ignore")
     m = re.search(r'property="og:image" content="([^"]+)"', page)
@@ -61,7 +61,9 @@ def fetch_thumbnail(url):
         buf = io.BytesIO(); im.save(buf,"JPEG",quality=72,optimize=True); data = buf.getvalue()
     except Exception:
         pass
-    return "data:image/jpeg;base64," + base64.b64encode(data).decode()
+    os.makedirs(os.path.join(ROOT,"assets","thumbs"), exist_ok=True)
+    open(os.path.join(ROOT,"assets","thumbs",slug+".jpg"),"wb").write(data)
+    return "/assets/thumbs/"+slug+".jpg"
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     dry = "--dry-run" in sys.argv
@@ -75,7 +77,8 @@ def main():
         print("ERROR: sirf public Facebook video link accept hota hai:",raw); return 2
     url, title = resolve(raw)
     title = title_override or title or "FableNow Video"
-    thumb = fetch_thumbnail(url)
+    slug=re.sub(r"[^a-z0-9]+","-",title.lower()).strip("-")[:70] or "fable-now-video"
+    thumb = "" if dry else fetch_thumbnail(url, slug)
     duration = ""
     if "--duration" in sys.argv: duration = sys.argv[sys.argv.index("--duration")+1]
     if not duration: duration = fetch_duration(url)
@@ -115,7 +118,7 @@ def regenerate(videos):
     {"@type":"Organization","name":"FableNow","url":"https://fablenow.netlify.app/","logo":"https://fablenow.netlify.app/assets/storyteller.jpg","sameAs":["https://www.facebook.com/fablenowstories/"]}]
     for v in videos:
         t=v.get("thumbnail","")
-        thumb=t if t.startswith("http") else "https://fablenow.netlify.app/assets/storyteller.jpg"
+        thumb=t if t.startswith("http") else ("https://fablenow.netlify.app"+t if t.startswith("/") else "https://fablenow.netlify.app/assets/storyteller.jpg")
         graph.append({"@type":"VideoObject","name":v["title"],"description":v["title"]+" — FableNow Hindi horror kahani, animated.","thumbnailUrl":[thumb],"uploadDate":v.get("date",""),**({"duration":iso_duration(v["duration"])} if v.get("duration") else {}),"contentUrl":v["url"],"embedUrl":"https://www.facebook.com/plugins/video.php?href="+urllib.parse.quote(v["url"],safe="")+"&show_text=false","inLanguage":"hi","publisher":{"@type":"Organization","name":"FableNow","logo":{"@type":"ImageObject","url":"https://fablenow.netlify.app/assets/storyteller.jpg"}}})
     schema=json.dumps({"@context":"https://schema.org","@graph":graph},ensure_ascii=False)
     ipath=os.path.join(ROOT,"index.html"); h=open(ipath).read()
