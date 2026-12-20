@@ -1,9 +1,28 @@
-<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Page Nahi Mila — FableNow</title><meta name="robots" content="noindex,follow">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/assets/storyteller.jpg" type="image/jpeg">
-<link rel="apple-touch-icon" href="/assets/storyteller.jpg">
-<link rel="manifest" href="/site.webmanifest"><link rel="stylesheet" href="/style.css"></head>
-<body><header><div class="wrap nav"><a class="brand" href="/"><img src="/assets/storyteller.jpg" alt="FableNow logo" width="44" height="44"><span>FableNow</span></a><a class="fb-link" style="margin-left:auto" href="https://www.facebook.com/fablenowstories/" target="_blank" rel="noopener">Facebook</a></div></header>
-<main class="wrap" style="text-align:center;padding-top:80px"><h1>Ye page nahi mila</h1><p class="empty">Kahaani kahin aur hai. <a href="/">Videos par wapas jao</a></p></main>
-<footer><div class="wrap footer"><a class="brand" href="/"><img src="/assets/storyteller.jpg" alt="FableNow logo" width="36" height="36"><span>FableNow</span></a><a href="https://www.facebook.com/fablenowstories/" target="_blank" rel="noopener">Facebook Page</a><span>© 2026 FableNow. All rights reserved. Built by Awais Sultan</span></div></footer></body></html>
+<!DOCTYPE html><html lang="hi-Latn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0e0d0c">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/assets/storyteller.jpg" type="image/jpeg">
+<link rel="apple-touch-icon" href="/assets/storyteller.jpg"><link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://www.facebook.com"><link rel="stylesheet" href="/style.css">
+<title>Page nahi mila | FableNow</title><meta name="robots" content="noindex,follow"></head>
+<body class=""><header class="topbar">
+<button class="icon-btn" id="menu-btn" type="button" aria-label="Menu" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zM3 11h18v2H3zM3 16h18v2H3z"/></svg></button>
+<a class="brand" href="/" aria-label="FableNow home"><img src="/assets/storyteller.jpg" alt="" width="32" height="32"><span>FableNow</span></a>
+<form class="search" id="search-form" role="search" action="/" method="get">
+<button class="icon-btn search-back" id="search-close" type="button" aria-label="Search band karo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg></button>
+<input id="video-search" type="search" name="q" placeholder="Kahani search karo" aria-label="Kahani search karo" autocomplete="off">
+<button class="search-go" type="submit" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.8l-.3-.3a6.5 6.5 0 1 0-.7.7l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg></button></form>
+<div class="top-right"><button class="icon-btn search-toggle" id="search-open" type="button" aria-label="Search kholo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.8l-.3-.3a6.5 6.5 0 1 0-.7.7l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg></button>
+<a class="btn btn-primary follow" href="https://www.facebook.com/fablenowstories/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg><span>Facebook par follow karo</span></a></div>
+</header>
+<div class="layout">
+<aside class="sidebar" id="sidebar" aria-label="Menu">
+<nav class="side-nav" aria-label="Main">
+<a class="side-link" href="/" data-route="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 10.5V21h6.5v-6h5v6H21V10.5L12 3z"/></svg><span>Home</span></a>
+<a class="side-link" href="/#new" data-route="new"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2z"/></svg><span>Naye</span></a>
+<a class="side-link" href="/#trending" data-route="trending"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 .67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/></svg><span>Trending</span></a></nav>
+<div class="side-sec" id="side-cats-wrap" hidden><h2><a href="/#categories">Categories</a></h2><nav id="side-cats" aria-label="Categories"></nav></div>
+<div class="side-foot"><a class="side-link" href="https://www.facebook.com/fablenowstories/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg><span>Facebook Page</span></a>
+<p>Roz raat 7:30 baje nayi kahani. Shanivaar ko poori film.</p><p>© 2026 FableNow. Built by Awais Sultan</p></div>
+</aside><div class="scrim" id="scrim"></div>
+<main class="main"><div class="page-msg"><h1>Ye page nahi mila</h1><p>Kahani kahin aur chali gayi. Home par wapas jao aur doosri kahani chuno.</p><a class="btn btn-primary" href="/">Home par jao</a></div></main>
+</div><script src="/videos.js" defer></script></body></html>

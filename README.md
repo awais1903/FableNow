@@ -18,3 +18,10 @@ Home (featured/latest/trending/popular) + Explore Videos gallery (search/categor
 + Categories + har video ka apna watch page `/watch/<slug>`.
 Build: `python3 tools/build-site.py` (watch pages, sitemap, video sitemap, schema).
 Poori detail: `docs/AUDIT_AND_SETUP.md`. Admin panel nahi hai — video link agent ko do, wo repo update karta hai.
+
+## UI redesign (2026-12-20)
+YouTube-style layout: top bar + search, collapsible sidebar, filter chips, featured video + grid,
+watch page with "Aage dekho" list. Files: style.css, videos.js (feed + shell), watch.js, tools/build-site.py
+(header/sidebar shell index.html, 404.html aur watch pages ke liye ek hi jagah banta hai).
+Thumbnails ab real files hain: assets/thumbs/<slug>.jpg (Google schema, OG image aur video sitemap mein yehi jaata hai).
+Har change ke baad: `python3 tools/build-site.py`.
